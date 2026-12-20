@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flota MATBUDSTAL</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Flota">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e8f1f4);--mut:light-dark(#4d5f69,#9fb3bc);--sea:light-dark(#bfe3ee,#123542);--card:light-dark(#fff,#132a35);--line:light-dark(#d9e3e6,#24414e);--warn:light-dark(#a8551b,#f0a36b);--bad:light-dark(#d6127e,#ff5fae);--head:#13242e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 16px;cursor:pointer;font-weight:600}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--bad);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:#fff;color:#4a4a4a;padding-top:env(safe-area-inset-top);border-bottom:3px solid #d42a20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.logo{display:grid;gap:2px}
+.logo img{height:26px;width:auto;max-width:62vw}
+.logo small{font-size:13px;color:#666}
+header button{background:#fff;color:#4a4a4a;border-color:#ccc;font-size:14px;padding:0 12px}
+
+.login{max-width:380px;margin:48px auto;padding:0 16px;display:grid;gap:12px}
+.login h1{font-size:32px}
+.login label,dialog label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.login input,dialog input,dialog textarea{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:8px 10px;font-size:16px;color:var(--ink)}
+.err{color:var(--bad);font-size:14px;margin:0}
+
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:16px 0 0;display:grid;gap:8px}
+.note p{margin:0}
+
+.hero{background:var(--sea);padding:24px 0 28px}
+.hero h1{font-size:clamp(28px,5vw,46px);max-width:18ch}
+.hero p{margin:8px 0 16px;color:var(--mut)}
+.up{display:grid;gap:8px}
+.up div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px;border-left:6px solid var(--line)}
+.up .bad{border-left-color:var(--bad)}.up .warn{border-left-color:var(--warn)}
+.up strong{font-size:17px}.up span{color:var(--mut);font-size:14px}
+.up em{font-style:normal;font-weight:800;text-align:right}
+.up .bad em{color:var(--bad)}.up .warn em{color:var(--warn)}
+.plate{display:inline-block;border:2px solid var(--ink);border-radius:6px;padding:1px 7px;font-weight:800;font-size:14px;white-space:nowrap;background:var(--card)}
+
+.bar{display:flex;flex-wrap:wrap;gap:10px;padding:18px 0 6px;align-items:center}
+.bar input{flex:1 1 200px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+#msg{color:var(--mut);font-size:14px;width:100%;min-height:1em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;padding:10px 0 calc(48px + env(safe-area-inset-bottom))}
+.car{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;align-content:start}
+.car h3{font-size:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.who{color:var(--mut);font-size:14px}
+.items{display:grid;gap:6px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--bg);border:0;text-align:left;font-weight:400;width:100%}
+.it b{font-weight:600}.it i{font-style:normal;font-size:14px;color:var(--mut);text-align:right}
+.it.warn i{color:var(--warn);font-weight:800}.it.bad i{color:var(--bad);font-weight:800}
+.it.bad{box-shadow:inset 4px 0 var(--bad)}.it.warn{box-shadow:inset 4px 0 var(--warn)}
+.empty{padding:40px 20px;text-align:center;border:2px dashed var(--line);border-radius:14px;grid-column:1/-1}
+
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog form{padding:20px;display:grid;gap:12px}
+dialog h2{font-size:24px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}
+legend{font-weight:800;padding:0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.row .del{margin-right:auto;color:var(--bad)}
+.hint{font-size:13px;color:var(--mut);margin:0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><img src="img/logo.png" alt="MATBUDSTAL"><small>Flota firmowa</small></div>
+  <button id="logout" hidden>Wyloguj</button>
+</div></header>
+
+<form class="login" id="login" hidden>
+  <h1>Zaloguj się</h1>
+  <label>E-mail<input id="l_email" type="email" autocomplete="username" required></label>
+  <label>Hasło<input id="l_pass" type="password" autocomplete="current-password" required></label>
+  <p class="err" id="l_err"></p>
+  <button class="pri" type="submit">Zaloguj</button>
+</form>
+
+<div id="app" hidden>
+  <section class="hero"><div class="wrap">
+    <h1 id="headline">Wczytuję auta…</h1>
+    <p id="sub">Ostrzeżenie pojawia się 14 dni przed terminem.</p>
+    <div class="up" id="upcoming"></div>
+  </div></section>
+  <main class="wrap">
+    <div class="note" id="installNote" hidden>
+      <p><b>Dodaj aplikację do ekranu głównego</b>, żeby dostawać powiadomienia.</p>
+      <p class="hint" id="installHow"></p>
+    </div>
+    <div class="note" id="pushNote" hidden>
+      <p><b>Powiadomienia są wyłączone.</b> Włącz je, a telefon sam przypomni 14 dni, 7 dni i dzień przed terminem.</p>
+      <div><button class="pri" id="pushOn">Włącz powiadomienia</button></div>
+    </div>
+    <div class="bar">
+      <button class="pri" id="add">+ Dodaj auto</button>
+      <input id="q" type="search" placeholder="Szukaj: rejestracja, model, kierowca" aria-label="Szukaj">
+      <div id="msg"></div>
+    </div>
+    <div class="grid" id="cars"></div>
+  </main>
+</div>
+
+<dialog id="dlg"><form id="f">
+  <h2 id="ftitle">Nowe auto</h2>
+  <fieldset><legend>Auto</legend>
+    <label>Nr rejestracyjny<input id="f_plate" required autocomplete="off" autocapitalize="characters"></label>
+    <label>Marka i model<input id="f_model" autocomplete="off"></label>
+    <label>Kierowca<input id="f_driver" autocomplete="off"></label>
+    <label>Aktualny przebieg (km)<input id="f_km" type="number" inputmode="numeric" min="0"></label>
+  </fieldset>
+  <fieldset><legend>Terminy</legend>
+    <label>Przegląd ważny do<input id="f_insp" type="date"></label>
+    <label>OC ważne do<input id="f_oc" type="date"></label>
+    <label>AC ważne do<input id="f_ac" type="date"></label>
+    <label>Tachograf – legalizacja do<input id="f_tacho" type="date"></label>
+  </fieldset>
+  <p class="hint">AC i tachograf zostaw puste, jeśli auto ich nie ma.</p>
+  <fieldset><legend>Olej</legend>
+    <label>Ostatnia wymiana<input id="f_oilDate" type="date"></label>
+    <label>Przebieg przy wymianie<input id="f_oilKm" type="number" inputmode="numeric" min="0"></label>
+    <label>Co ile km<input id="f_oilEveryKm" type="number" inputmode="numeric" min="0" placeholder="15000"></label>
+    <label>Co ile miesięcy<input id="f_oilEveryM" type="number" inputmode="numeric" min="0" placeholder="12"></label>
+  </fieldset>
+  <label>Notatki<textarea id="f_notes" rows="2"></textarea></label>
+  <div class="row">
+    <button type="button" class="del" id="fdel" hidden>Usuń auto</button>
+    <button type="button" id="fcancel">Anuluj</button>
+    <button class="pri" type="submit">Zapisz</button>
+  </div>
+</form></dialog>
+
+<dialog id="dd"><form id="fd">
+  <h2 id="dtitle">Zrobione</h2>
+  <p class="hint" id="dhint"></p>
+  <label><span id="dl1">Nowa data</span><input id="d_date" type="date" required></label>
+  <label id="dl2"><span>Przebieg przy wymianie (km)</span><input id="d_km" type="number" inputmode="numeric" min="0"></label>
+  <div class="row"><button type="button" id="dcancel">Anuluj</button><button class="pri" type="submit">Zapisz</button></div>
+</form></dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
