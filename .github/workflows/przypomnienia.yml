@@ -1,0 +1,43 @@
+name: Przypomnienia o terminach
+
+on:
+  schedule:
+    - cron: '30 6 * * *'   # codziennie ok. 7:30 zimą / 8:30 latem (czas polski)
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Wyślij powiadomienie testowe'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  wyslij:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Warsaw
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: node powiadomienia.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          TEST: ${{ inputs.test }}
+      # GitHub wyłącza harmonogram po 60 dniach bez zmian w repozytorium – raz w miesiącu robimy drobny zapis.
+      - name: Podtrzymanie harmonogramu
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date +%d)" = "01" ]; then
+            date > ostatnie-uruchomienie.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add ostatnie-uruchomienie.txt
+            git commit -m "Podtrzymanie harmonogramu"
+            git push
+          fi
