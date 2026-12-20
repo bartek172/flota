@@ -1,7 +1,7 @@
 // Service worker: działanie jak aplikacja (ekran bez internetu) i odbieranie powiadomień.
 const CACHE = 'flota-v2';
 const SHELL = ['./', 'index.html', 'app.js', 'terminy.js', 'config.js', 'manifest.webmanifest',
-  'img/logo.png', 'img/icon-192.png', 'img/icon-512.png', 'img/apple-touch-icon.png', 'img/badge-96.png'];
+  'logo.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'badge-96.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -22,7 +22,7 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data && e.data.text() }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Flota MATBUDSTAL', {
-    body: d.body || '', tag: d.tag, icon: 'img/icon-192.png', badge: 'img/badge-96.png', data: { url: './' }
+    body: d.body || '', tag: d.tag, icon: 'icon-192.png', badge: 'badge-96.png', data: { url: './' }
   }));
 });
 self.addEventListener('notificationclick', e => {
